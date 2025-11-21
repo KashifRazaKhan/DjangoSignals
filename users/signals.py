@@ -15,7 +15,7 @@ def generate_first_name(sender, instance, **kwargs):
 def create_profile(sender, instance, created, **kwargs):
     if created:
         Profile.objects.create(user=instance)
-        print(f'The profile of the newly registered user '{instance.username}' has been created.')
+        print(f'The profile of the newly registered user "{instance.username}" has been created.')
 
 @receiver(post_save, sender=Profile)
 def trigger_profile_created_signal(sender, instance, created, **kwargs):
